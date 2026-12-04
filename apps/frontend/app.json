@@ -1,6 +1,7 @@
+
 {
   "expo": {
-    "name": "Ansari",
+    "name": "Majelis Ilmu Digital dan Bahsul Masail AI",
     "owner": "ansari-project",
     "slug": "ansari-chat",
     "version": "4.0.0",
@@ -37,7 +38,9 @@
       [
         "expo-router",
         {
-          "asyncRoutes": { "web": false }
+          "asyncRoutes": {
+            "web": false
+          }
         }
       ],
       "expo-font",
