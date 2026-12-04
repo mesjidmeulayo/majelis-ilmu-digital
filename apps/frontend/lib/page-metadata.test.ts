@@ -1,3 +1,4 @@
+
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -17,9 +18,10 @@ const TITLE_SOURCES = [
   'app/privacy.tsx',
   'app/chat/[id].tsx',
   'app/share/[id].tsx',
-  // Signing in is a sheet over the page now (`AuthSheet`), not a page,
-  // so it leaves the tab's title alone and has none of its own.
 ];
+
+// Signing in is a sheet over the page now (`AuthSheet`), not a page,
+// so it leaves the tab's title alone and has none of its own.
 
 function titleBlocks(source: string): string[] {
   return [...source.matchAll(/<title>([\s\S]*?)<\/title>/g)].map((m) => m[1]);
@@ -33,6 +35,7 @@ function metaContent(html: string, key: string): string | undefined {
   const tag = metaTags(html).find((t) =>
     new RegExp(`(?:name|property)="${key.replace(/:/g, '\\:')}"`).test(t),
   );
+
   return tag?.match(/content="([^"]*)"/)?.[1];
 }
 
@@ -40,12 +43,16 @@ describe('page titles', () => {
   it.each(TITLE_SOURCES)('%s has a title with no em-dash', (file) => {
     const titles = titleBlocks(read(file));
     expect(titles.length).toBeGreaterThan(0);
+
     for (const title of titles) expect(title).not.toContain('—');
   });
 
   it('separates with the middle dot', () => {
     const titles = TITLE_SOURCES.flatMap((f) => titleBlocks(read(f))).join('\n');
-    expect(titles).toContain('Ansari · Ask about the Qur&apos;an and Sunnah');
+
+    expect(titles).toContain('Majelis Ilmu Digital dan Bahsul Masail AI');
+
+    // Other pages retain their existing titles until their branding is updated.
     expect(titles).toContain('${threadTitle} · Ansari');
     expect(titles).toContain('${title} · Ansari');
     expect(titles).toContain('Shared conversation · Ansari');
@@ -58,7 +65,9 @@ describe('page titles', () => {
   });
 
   it('names the web app plainly, without a version number', () => {
-    expect(JSON.parse(read('app.json')).expo.name).toBe('Ansari');
+    expect(JSON.parse(read('app.json')).expo.name).toBe(
+      'Majelis Ilmu Digital dan Bahsul Masail AI',
+    );
   });
 });
 
@@ -88,6 +97,7 @@ describe('document shell metadata', () => {
 
   it('carries no em-dash in any meta tag or the title', () => {
     for (const tag of metaTags(html)) expect(tag).not.toContain('—');
+
     expect(titleBlocks(html).join('')).not.toContain('—');
   });
 
